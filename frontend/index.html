@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YaLlego! - Carpool Universitario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="phone-frame">
+
+    <!-- ==================== VISTA: INICIAR SESIÓN ==================== -->
+    <section id="view-login" class="screen active">
+      <header class="app-header">
+        <h1>Iniciar sesión</h1>
+      </header>
+
+      <div class="screen-body login-body">
+        <div class="brand-logo">YaLlego!</div>
+
+        <form id="form-login" novalidate>
+          <div class="form-group">
+            <label for="login-correo">Correo</label>
+            <input type="email" id="login-correo" placeholder="20210446@aloe.ulima.edu.pe" required />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Contraseña</label>
+            <input type="password" id="login-password" placeholder="••••••••" required />
+          </div>
+
+          <div id="login-alert" class="alert-error hidden"></div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="login-remember" checked />
+            <span>Mantener sesión iniciada</span>
+          </label>
+
+          <button type="submit" class="btn-primary">Iniciar sesión</button>
+        </form>
+
+        <div class="auth-links">
+          <a href="#" id="link-forgot" class="link-orange">¿Olvidaste tu contraseña?</a>
+          <a href="#" id="link-go-register" class="link-orange">Crear cuenta</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA: CREAR CUENTA ==================== -->
+    <section id="view-register" class="screen">
+      <header class="app-header">
+        <button type="button" class="header-back" id="btn-back-login" aria-label="Volver">‹</button>
+        <h1>Crear cuenta</h1>
+      </header>
+
+      <div class="screen-body">
+        <form id="form-register" novalidate>
+          <div class="form-group">
+            <label for="reg-nombres">Nombres</label>
+            <input type="text" id="reg-nombres" placeholder="Sebastian Calixto" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reg-correo">Correo institucional</label>
+            <input type="email" id="reg-correo" placeholder="20210446@aloe.ulima.edu.pe" required />
+            <small class="helper-text">Debe ser @aloe.ulima.edu.pe</small>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-codigo">Código de alumno</label>
+            <input type="text" id="reg-codigo" placeholder="20210446" maxlength="8" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Contraseña</label>
+            <input type="password" id="reg-password" placeholder="••••••••" required />
+            <small class="helper-text">Mínimo 8 caracteres, una mayúscula y un número</small>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-confirm">Confirmar contraseña</label>
+            <input type="password" id="reg-confirm" placeholder="••••••••" required />
+            <small id="confirm-error" class="error-text hidden">Las contraseñas no coinciden</small>
+          </div>
+
+          <div class="form-group">
+            <label>Quiero registrarme como</label>
+            <div class="role-pills" id="role-pills">
+              <button type="button" class="pill active" data-role="PASAJERO">Pasajero</button>
+              <button type="button" class="pill" data-role="CONDUCTOR">Conductor</button>
+              <button type="button" class="pill" data-role="AMBOS">Ambos</button>
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="reg-terms" checked required />
+            <span>Acepto los términos y la política de privacidad</span>
+          </label>
+
+          <div id="register-alert" class="alert-error hidden"></div>
+
+          <button type="submit" class="btn-primary">Registrarme</button>
+        </form>
+
+        <div class="auth-links">
+          <a href="#" id="link-go-login" class="link-orange">¿Ya tienes cuenta? Inicia sesión</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA: VERIFICAR CORREO ==================== -->
+    <section id="view-verify" class="screen">
+      <header class="app-header">
+        <button type="button" class="header-back" id="btn-back-register" aria-label="Volver">‹</button>
+        <h1>Verificar correo</h1>
+      </header>
+
+      <div class="screen-body">
+        <p class="verify-desc">
+          Ingresa el código de 6 dígitos enviado a <strong id="verify-email-label">tu correo institucional</strong>.
+        </p>
+
+        <div id="verify-dev-code" class="alert-info hidden"></div>
+
+        <form id="form-verify" novalidate>
+          <div class="form-group">
+            <label for="verify-code">Código de verificación</label>
+            <input type="text" id="verify-code" class="code-input" placeholder="000000" maxlength="6" required />
+          </div>
+
+          <div id="verify-alert" class="alert-error hidden"></div>
+
+          <button type="submit" class="btn-primary">Confirmar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA: PERFIL ==================== -->
+    <section id="view-profile" class="screen">
+      <header class="app-header">
+        <h1>Perfil</h1>
+      </header>
+
+      <div class="screen-body has-bottom-nav">
+        <div class="card user-card">
+          <div class="avatar-circle" id="profile-initials">SC</div>
+          <div class="user-info">
+            <div class="user-name" id="profile-name">Sebastian Calixto</div>
+            <div class="user-email" id="profile-email">20210446@aloe.ulima.edu.pe</div>
+          </div>
+          <span class="role-badge" id="profile-role-badge">Ambos</span>
+        </div>
+
+        <div class="card vehicle-summary-card" id="btn-open-vehicle">
+          <span class="card-label">Mi vehículo</span>
+          <span class="card-value" id="profile-vehicle-text">Registrar vehículo ›</span>
+        </div>
+
+        <button type="button" class="btn-logout-outline" id="btn-open-logout-modal">
+          Cerrar sesión
+        </button>
+      </div>
+
+      <nav class="bottom-nav">
+        <button type="button" class="nav-item" data-tab="buscar">
+          <span class="nav-icon"></span>
+          <span>Buscar</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="viajes">
+          <span class="nav-icon"></span>
+          <span>Mis viajes</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="solicitudes">
+          <span class="nav-icon"></span>
+          <span>Solicitudes</span>
+        </button>
+        <button type="button" class="nav-item active" data-tab="perfil">
+          <span class="nav-icon"></span>
+          <span>Perfil</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ==================== VISTA: DATOS DEL VEHÍCULO ==================== -->
+    <section id="view-vehicle" class="screen">
+      <header class="app-header">
+        <button type="button" class="header-back" id="btn-back-profile" aria-label="Volver">‹</button>
+        <h1>Datos del vehículo</h1>
+      </header>
+
+      <div class="screen-body has-bottom-nav">
+        <form id="form-vehicle" novalidate>
+          <div class="form-group brand-autocomplete-wrapper">
+            <label for="veh-marca">Marca</label>
+            <input type="text" id="veh-marca" placeholder="Buscar marca (ej. Toyota)" autocomplete="off" required />
+            <div id="brand-dropdown" class="brand-dropdown hidden"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="veh-modelo">Modelo</label>
+            <div class="select-wrapper">
+              <select id="veh-modelo" required>
+                <option value="">Selecciona una marca primero</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="veh-placa">Placa</label>
+            <input type="text" id="veh-placa" placeholder="ABC-123" maxlength="7" required />
+            <small class="helper-text">Formato: 3 letras y 3 números</small>
+          </div>
+
+          <div class="form-group">
+            <label>Color</label>
+            <div class="color-picker" id="color-picker">
+              <button type="button" class="color-option active" data-color="Blanco">
+                <span class="swatch" style="background:#FFFFFF; border: 1px solid #D1D5DB;"></span>
+                <span>Blanco</span>
+              </button>
+              <button type="button" class="color-option" data-color="Negro">
+                <span class="swatch" style="background:#0F172A;"></span>
+                <span>Negro</span>
+              </button>
+              <button type="button" class="color-option" data-color="Gris">
+                <span class="swatch" style="background:#9CA3AF;"></span>
+                <span>Gris</span>
+              </button>
+              <button type="button" class="color-option" data-color="Rojo">
+                <span class="swatch" style="background:#DC2626;"></span>
+                <span>Rojo</span>
+              </button>
+              <button type="button" class="color-option" data-color="Azul">
+                <span class="swatch" style="background:#2563EB;"></span>
+                <span>Azul</span>
+              </button>
+              <button type="button" class="color-option" data-color="Otro">
+                <span class="swatch" style="background:#F3F4F6; border: 1px dashed #9CA3AF;"></span>
+                <span>Otro</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="vehicle-alert" class="alert-error hidden"></div>
+
+          <button type="submit" class="btn-primary">Guardar vehículo</button>
+        </form>
+      </div>
+
+      <nav class="bottom-nav">
+        <button type="button" class="nav-item" data-tab="buscar">
+          <span class="nav-icon"></span>
+          <span>Buscar</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="viajes">
+          <span class="nav-icon"></span>
+          <span>Mis viajes</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="solicitudes">
+          <span class="nav-icon"></span>
+          <span>Solicitudes</span>
+        </button>
+        <button type="button" class="nav-item active" data-tab="perfil">
+          <span class="nav-icon"></span>
+          <span>Perfil</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ==================== MODAL: ¿CERRAR SESIÓN? ==================== -->
+    <div id="logout-modal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <h2>¿Cerrar sesión?</h2>
+        <p>Tendrás que iniciar sesión de nuevo para usar YaLlego!.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn-modal-cancel" id="btn-cancel-logout">Cancelar</button>
+          <button type="button" class="btn-modal-confirm" id="btn-confirm-logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast de notificación -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
